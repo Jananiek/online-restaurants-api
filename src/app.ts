@@ -4,6 +4,8 @@ import express from 'express';
 
 import Logger from './loaders/logger';
 
+import 'reflect-metadata';
+
 import { types } from 'pg';
 //Avoid returning column expressions number value as string in pg queries
 types.setTypeParser(types.builtins.NUMERIC, (value: string): number => parseFloat(value));
