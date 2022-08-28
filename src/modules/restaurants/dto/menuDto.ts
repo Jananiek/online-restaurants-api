@@ -6,7 +6,7 @@ export class MenuDto {
 
   @Expose()
   @IsNumber()
-  public restaurantId: number;
+  public restaurantId?: number;
 
   @Expose()
   @IsString()

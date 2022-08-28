@@ -1,12 +1,12 @@
 import { plainToInstance } from 'class-transformer';
-import { MenuDto } from '../modules/restaurant/dto/menuDto';
-import { OpeningPeriodDto } from '../modules/restaurant/dto/openPeriodDto';
-import { RestaurantDto } from '../modules/restaurant/dto/restaurantDto';
-import { PurchaseOrderDto } from '../modules/user/dto/purchaseOrdersDto';
-import { UserDto } from '../modules/user/dto/userDto';
+import { MenuDto } from '../modules/restaurants/dto/menuDto';
+import { OpeningPeriodDto } from '../modules/restaurants/dto/openPeriodDto';
+import { RestaurantDto } from '../modules/restaurants/dto/restaurantDto';
+import { PurchaseOrderDto } from '../modules/users/dto/purchaseOrdersDto';
+import { UserDto } from '../modules/users/dto/userDto';
 import { formatOpeningHours, formatTime } from './helpers';
 
-export const validateBeforeSeedRestaurantData = async (restaurants: Record<string, any>): Promise<any> => {
+export const validateBeforeSeedRestaurantData = async (restaurants: Record<string, any>): Promise<RestaurantDto[]> => {
   const restaurantList: RestaurantDto[] = restaurants.map(restaurant => {
     const restaurantObject: RestaurantDto = plainToInstance(RestaurantDto, restaurant, {
       excludeExtraneousValues: true,
@@ -18,13 +18,16 @@ export const validateBeforeSeedRestaurantData = async (restaurants: Record<strin
       excludeExtraneousValues: true,
     });
     const openHours = openingPeriods.map((period, index) => {
-      return {
+      const updatedOpenHourObject = {
         dayOfTheWeek: index,
         openTime: formatTime(period[0]),
         closeTime: formatTime(period[1]),
         validFrom: new Date(),
         validThru: null,
       };
+      return plainToInstance(OpeningPeriodDto, updatedOpenHourObject, {
+        excludeExtraneousValues: true,
+      });
     });
     restaurantObject.menus = menuList;
     restaurantObject.openingPeriod = openHours;
@@ -33,7 +36,7 @@ export const validateBeforeSeedRestaurantData = async (restaurants: Record<strin
   return restaurantList;
 };
 
-export const validateBeforeSeedUserData = async (users: Record<string, any>[]): Promise<any> => {
+export const validateBeforeSeedUserData = async (users: Record<string, any>[]): Promise<UserDto[]> => {
   const userList: UserDto[] = users.map(user => {
     const userObject: UserDto = plainToInstance(UserDto, user, {
       excludeExtraneousValues: true,

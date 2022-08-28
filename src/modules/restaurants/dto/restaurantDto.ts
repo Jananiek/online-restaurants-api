@@ -10,7 +10,7 @@ export class RestaurantDto {
 
   @Expose()
   @IsString()
-  public cashBalance: string;
+  public cashBalance: number;
 
   @Expose()
   @Type(() => MenuDto)

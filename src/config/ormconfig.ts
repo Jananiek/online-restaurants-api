@@ -1,4 +1,3 @@
-
 const config = {
   name: 'default',
   type: 'postgres',
@@ -8,7 +7,7 @@ const config = {
   password: process.env.DB_PW,
   database: process.env.DB_NAME,
   synchronize: false,
-  logging: false,
+  logging: true,
   entities: ['src/typeorm/entities/**.ts', 'src/typeorm/entities/**/**.ts'],
   migrations: ['src/typeorm/migrations/*.ts'],
   seeds: ['src/typeorm/seeds/**/*{.ts,.js}'],

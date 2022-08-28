@@ -24,7 +24,7 @@ export class OpenPeriods {
   @Column({ nullable: true })
   validThru: Date;
 
-  @ManyToOne(() => Restaurants, restaurant => restaurant.OpenPeriods)
+  @ManyToOne(() => Restaurants, restaurant => restaurant.openPeriods)
   restaurant: Restaurants;
 
   @CreateDateColumn()

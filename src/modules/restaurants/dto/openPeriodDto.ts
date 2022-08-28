@@ -1,16 +1,13 @@
 import { IsString, IsNumber, Min, Max } from 'class-validator';
 import { Expose, Type } from 'class-transformer';
+import { RestaurantDto } from './restaurantDto';
 
 export class OpeningPeriodDto {
-  // @Expose()
-  // @IsString()
-  // restaurantId: string;
-
   @Expose()
   @IsNumber()
   @Min(0)
   @Max(6)
-  dayOfTheWeek: number;
+  dayOfTheWeek?: number;
 
   @Expose()
   @IsString()
@@ -19,6 +16,10 @@ export class OpeningPeriodDto {
   @Expose()
   @IsString()
   closeTime: string;
+
+  @Expose()
+  @Type(() => RestaurantDto)
+  public restaurant?: RestaurantDto;
 
   @Expose()
   @Type(() => Date)
