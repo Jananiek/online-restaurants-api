@@ -1,7 +1,5 @@
 import moment from 'moment';
-import {
-  getRepository,
-} from 'typeorm';
+import { getRepository } from 'typeorm';
 import { IListResult } from '../../../interfaces/IListResult';
 import { OpenPeriods } from '../../../typeorm/entities/OpenPeriod';
 import { Restaurants } from '../../../typeorm/entities/Restaurants';
@@ -33,5 +31,17 @@ export class RestaurantRepository {
       page,
       pageSize,
     };
+  }
+
+  async searchRestaurantsOrDishes(searchTerm: string): Promise<Restaurants[]> {
+    return await getRepository(Restaurants)
+      .createQueryBuilder('r')
+      .leftJoinAndSelect('r.menus', 'menu')
+      .where(searchTerm ? 'r.restaurantName ILIKE :searchString' : '1=1', {
+        searchString: '%' + searchTerm + '%',
+      })
+      .orderBy('r.restaurantName', 'ASC')
+      .addOrderBy('menu.dishName', 'ASC')
+      .getMany();
   }
 }
