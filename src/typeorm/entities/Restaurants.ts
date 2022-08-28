@@ -8,6 +8,7 @@ import {
   ManyToMany,
   JoinTable,
   OneToMany,
+  Index,
 } from 'typeorm';
 import { Menus } from './Menus';
 import { OpenPeriods } from './OpenPeriod';
@@ -19,6 +20,7 @@ export class Restaurants {
   id: number;
 
   @Column()
+  @Index()
   restaurantName: string;
 
   @Column({ type: 'decimal', precision: 6, scale: 2, default: 0 })

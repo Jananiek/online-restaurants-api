@@ -5,10 +5,10 @@ import { RestaurantService } from '../../modules/restaurants/services';
 import { OpenRestaurantFilterDto } from '../../modules/restaurants/dto/openRestaurantFilterDto';
 import { ErrorResponse, ErrorResponseHandler, SuccessResponse } from '../../utils/responseHandler';
 import logger, { modules } from '../../loaders/logger/index';
+import { SearchRestaurantFilterDto } from '../../modules/restaurants/dto/searchRestaurantFilterDto';
 const restaurantService = new RestaurantService();
 const route = Router();
 const validator = new Validator();
-
 
 export default (app: Router): void => {
   app.use('/restaurant', route);
@@ -25,6 +25,23 @@ export default (app: Router): void => {
       return SuccessResponse(res, result, null, 200);
     } catch (e) {
       logger.error('Get open Restaurants', {
+        module: modules.restaurants,
+        service: 'restaurants',
+        data: e.message,
+      });
+      return ErrorResponseHandler(res, { message: e.message, name: e.name });
+    }
+  });
+
+  route.get('/search', async (req: Request, res: Response) => {
+    const searchFilterObject: SearchRestaurantFilterDto = plainToInstance(SearchRestaurantFilterDto, req.query, {
+      excludeExtraneousValues: true,
+    });
+    try {
+      const result = await restaurantService.search(searchFilterObject);
+      return SuccessResponse(res, result, null, 200);
+    } catch (e) {
+      logger.error('Search Restaurants and dishes', {
         module: modules.restaurants,
         service: 'restaurants',
         data: e.message,
