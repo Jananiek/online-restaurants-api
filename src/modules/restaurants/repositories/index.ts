@@ -8,7 +8,7 @@ import { Restaurants } from '../../../typeorm/entities/Restaurants';
 import { OpenRestaurantFilterDto } from '../dto/openRestaurantFilterDto';
 
 export class RestaurantRepository {
-  async getPostsWithPagination(filterOptions: OpenRestaurantFilterDto): Promise<IListResult<Restaurants>> {
+  async getOpenRestaurants(filterOptions: OpenRestaurantFilterDto): Promise<IListResult<Restaurants>> {
     const { page, pageSize, seekTime, seekDate } = filterOptions;
     const formattedDate = new Date(moment(seekDate, 'YYYY/MM/DD').format());
 
@@ -26,7 +26,7 @@ export class RestaurantRepository {
       .take(pageSize)
       .orderBy('r.restaurantName', 'DESC')
       .getManyAndCount();
-   
+
     return {
       list,
       total,

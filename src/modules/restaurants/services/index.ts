@@ -10,7 +10,7 @@ export class RestaurantService {
   constructor() {
     this.resRepo = new RestaurantRepository();
   }
-  public getPostFilterOptions(data: OpenRestaurantFilterDto): OpenRestaurantFilterDto {
+  public getRestaurantFilterOptions(data: OpenRestaurantFilterDto): OpenRestaurantFilterDto {
     const filterOptions: OpenRestaurantFilterDto = {
       page: data.page ? Number(data.page) : 1,
       pageSize: data.pageSize ? Number(data.pageSize) : 10,
@@ -21,9 +21,9 @@ export class RestaurantService {
   }
   public async getAll(query: OpenRestaurantFilterDto): Promise<IResponseListResult<Restaurants>> {
     try {
-      const filterOptions = this.getPostFilterOptions(query);
+      const filterOptions = this.getRestaurantFilterOptions(query);
       const filteredOptions = removeNullOrUndefinedValues(filterOptions);
-      const { page, pageSize, list, total } = await this.resRepo.getPostsWithPagination(filteredOptions);
+      const { page, pageSize, list, total } = await this.resRepo.getOpenRestaurants(filteredOptions);
       const paginationInfo: IPagination = {
         pages: Math.ceil(total / pageSize),
         pageSize,
