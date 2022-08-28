@@ -33,7 +33,7 @@ export class Restaurants {
   @OneToMany(() => OpenPeriods, openPeriod => openPeriod.restaurant, {
     cascade: true,
   })
-  OpenPeriods: OpenPeriods[];
+  openPeriods: OpenPeriods[];
 
   @CreateDateColumn()
   createdAt?: Date;
