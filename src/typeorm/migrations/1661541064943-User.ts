@@ -11,11 +11,11 @@ export class User1661541064943 implements MigrationInterface {
     try {
       const userList = await validateBeforeSeedUserData(userSeed);
       userList.map(async user => {
-        const purchaseOrders = queryRunner.manager.create(PurchaseOrders, user.purchaseOrders);
-        const insertedOrders = await queryRunner.manager.save(purchaseOrders);
-        user.purchaseOrders = insertedOrders;
         const userObject = queryRunner.manager.create(Users, user);
-        await queryRunner.manager.save(userObject);
+        const insertedUser = await queryRunner.manager.save(userObject);
+        user.purchaseOrders.map(purchaseOrder => (purchaseOrder.user = insertedUser));
+        const purchaseOrders = queryRunner.manager.create(PurchaseOrders, user.purchaseOrders);
+       await queryRunner.manager.save(purchaseOrders);
       });
 
       await queryRunner.commitTransaction();
