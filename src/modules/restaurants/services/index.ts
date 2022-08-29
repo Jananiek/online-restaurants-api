@@ -5,6 +5,7 @@ import { IResponseListResult } from '../../../interfaces/IResponseListResult';
 import { OpenRestaurantFilterDto } from '../dto/openRestaurantFilterDto';
 import { Restaurants } from '../../../typeorm/entities/Restaurants';
 import { SearchRestaurantFilterDto } from '../dto/searchRestaurantFilterDto';
+import { AdvSearchRestaurantFilterDto } from '../dto/advSearchRestaurantFilterDto';
 
 export class RestaurantService {
   protected resRepo: RestaurantRepository;
@@ -26,6 +27,17 @@ export class RestaurantService {
       page: data.page ? Number(data.page) : 1,
       pageSize: data.pageSize ? Number(data.pageSize) : 10,
       searchTerm: data.searchTerm ? String(data.searchTerm).trim() : undefined,
+    };
+    return filterOptions;
+  }
+  public getAdvanceSearchFilterOptions(data: AdvSearchRestaurantFilterDto): AdvSearchRestaurantFilterDto {
+    const filterOptions: AdvSearchRestaurantFilterDto = {
+      page: data.page ? Number(data.page) : 1,
+      pageSize: data.pageSize ? Number(data.pageSize) : 10,
+      minPrice: data.minPrice ? Number(data.minPrice) : undefined,
+      maxPrice: data.maxPrice ? Number(data.maxPrice) : undefined,
+      numberOfDishes: data.numberOfDishes ? Number(data.numberOfDishes) : undefined,
+      isMoreThan: data.isMoreThan ? data.isMoreThan : undefined,
     };
     return filterOptions;
   }
@@ -62,6 +74,33 @@ export class RestaurantService {
       };
       return {
         items: allList.slice(offSet).slice(0, filterOptions.pageSize),
+        pagination: paginationInfo,
+      };
+    } catch (e) {
+      throw new Error(e.message);
+    }
+  }
+
+  public async advanceSearch(query: AdvSearchRestaurantFilterDto): Promise<IResponseListResult<Restaurants>> {
+    try {
+      const filterOptions = this.getAdvanceSearchFilterOptions(query);
+      const allList = await this.resRepo.advanceSearchRestaurantsAndDishes(filterOptions);
+      const filteredList = allList.filter((item: Restaurants) => {
+        if (filterOptions.isMoreThan === 'true') {
+          return item.menus.length > filterOptions.numberOfDishes;
+        } else {
+          return item.menus.length < filterOptions.numberOfDishes;
+        }
+      });
+      const offSet = (filterOptions.page - 1) * filterOptions.pageSize;
+      const paginationInfo: IPagination = {
+        pages: Math.ceil(filteredList.length / filterOptions.pageSize),
+        pageSize: filterOptions.pageSize,
+        items: filteredList.length,
+        currentPage: filterOptions.page,
+      };
+      return {
+        items: filteredList.slice(offSet).slice(0, filterOptions.pageSize),
         pagination: paginationInfo,
       };
     } catch (e) {
