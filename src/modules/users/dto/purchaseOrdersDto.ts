@@ -1,8 +1,13 @@
 import { IsString, IsNumber } from 'class-validator';
 import { Expose, Type } from 'class-transformer';
 import { UserDto } from './userDto';
+import { MenuDto } from '../../restaurants/dto/menuDto';
 
 export class PurchaseOrderDto {
+  @Expose()
+  @IsNumber()
+  public id?: number;
+
   @Expose()
   @IsString()
   public dishName: string;
@@ -25,10 +30,9 @@ export class PurchaseOrderDto {
 
   @Expose()
   @Type(() => UserDto)
-  public user?: UserDto;
+  public user: UserDto;
 
-  // @Expose()
-  // @Type(() => MenuDto)
-  // public menus?: MenuDto[];
+  @Expose()
+  @Type(() => MenuDto)
+  public menu: MenuDto;
 }
-

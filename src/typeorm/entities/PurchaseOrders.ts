@@ -1,13 +1,7 @@
-import {
-  Entity,
-  Column,
-  CreateDateColumn,
-  UpdateDateColumn,
-  PrimaryGeneratedColumn,
-  ManyToOne,
-} from 'typeorm';
+import { Entity, Column, CreateDateColumn, UpdateDateColumn, PrimaryGeneratedColumn, ManyToOne, Unique } from 'typeorm';
 import { Users } from './Users';
 import { PurchaseOrderStatus } from '../../utils/constants/enums';
+import { Menus } from './Menus';
 
 @Entity()
 export class PurchaseOrders {
@@ -31,9 +25,8 @@ export class PurchaseOrders {
   @Column({ default: PurchaseOrderStatus.PENDING })
   status: string;
 
-  // @OneToOne(() => Menus, menu => menu)
-  // @JoinColumn()
-  // menu!: Menus;
+  @ManyToOne(() => Menus, menu => menu.purchaseOrders)
+  menu: Menus;
 
   @ManyToOne(() => Users, user => user.purchaseOrders)
   user: Users;
@@ -44,4 +37,3 @@ export class PurchaseOrders {
   @UpdateDateColumn()
   updatedAt?: Date;
 }
-
