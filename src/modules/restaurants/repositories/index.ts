@@ -3,6 +3,7 @@ import { getRepository } from 'typeorm';
 import { IListResult } from '../../../interfaces/IListResult';
 import { OpenPeriods } from '../../../typeorm/entities/OpenPeriod';
 import { Restaurants } from '../../../typeorm/entities/Restaurants';
+import { AdvSearchRestaurantFilterDto } from '../dto/advSearchRestaurantFilterDto';
 import { OpenRestaurantFilterDto } from '../dto/openRestaurantFilterDto';
 
 export class RestaurantRepository {
@@ -37,11 +38,24 @@ export class RestaurantRepository {
     return await getRepository(Restaurants)
       .createQueryBuilder('r')
       .leftJoinAndSelect('r.menus', 'menu')
-      .where(searchTerm ? 'r.restaurantName ILIKE :searchString' : '1=1', {
+      .where(searchTerm ? 'r.restaurantName ILIKE :searchString OR menu.dishName ILIKE :searchString' : '1=1', {
         searchString: '%' + searchTerm + '%',
       })
       .orderBy('r.restaurantName', 'ASC')
       .addOrderBy('menu.dishName', 'ASC')
+      .getMany();
+  }
+
+  async advanceSearchRestaurantsAndDishes(filterOptions: AdvSearchRestaurantFilterDto): Promise<Restaurants[]> {
+    const { minPrice = 0, maxPrice = 0 } = filterOptions;
+    return await getRepository(Restaurants)
+      .createQueryBuilder('r')
+      .leftJoinAndSelect('r.menus', 'm')
+      .where('m.price > :minPrice AND m.price < :maxPrice', {
+        minPrice,
+        maxPrice,
+      })
+      .orderBy('r.restaurantName', 'ASC')
       .getMany();
   }
 }

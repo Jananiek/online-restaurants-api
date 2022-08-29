@@ -1,4 +1,4 @@
-import { IsString } from 'class-validator';
+import { IsNumber, IsString } from 'class-validator';
 import { Expose, Type } from 'class-transformer';
 import { MenuDto } from './menuDto';
 import { OpeningPeriodDto } from './openPeriodDto';
@@ -9,7 +9,7 @@ export class RestaurantDto {
   public restaurantName: string;
 
   @Expose()
-  @IsString()
+  @IsNumber()
   public cashBalance: number;
 
   @Expose()

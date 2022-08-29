@@ -6,6 +6,7 @@ import { OpenRestaurantFilterDto } from '../../modules/restaurants/dto/openResta
 import { ErrorResponse, ErrorResponseHandler, SuccessResponse } from '../../utils/responseHandler';
 import logger, { modules } from '../../loaders/logger/index';
 import { SearchRestaurantFilterDto } from '../../modules/restaurants/dto/searchRestaurantFilterDto';
+import { AdvSearchRestaurantFilterDto } from '../../modules/restaurants/dto/advSearchRestaurantFilterDto';
 const restaurantService = new RestaurantService();
 const route = Router();
 const validator = new Validator();
@@ -42,6 +43,26 @@ export default (app: Router): void => {
       return SuccessResponse(res, result, null, 200);
     } catch (e) {
       logger.error('Search Restaurants and dishes', {
+        module: modules.restaurants,
+        service: 'restaurants',
+        data: e.message,
+      });
+      return ErrorResponseHandler(res, { message: e.message, name: e.name });
+    }
+  });
+  route.get('/advance-search', async (req: Request, res: Response) => {
+    const searchFilterObject: AdvSearchRestaurantFilterDto = plainToInstance(AdvSearchRestaurantFilterDto, req.query, {
+      excludeExtraneousValues: true,
+    });
+    
+    if (validator.isEmpty(searchFilterObject.isMoreThan) || validator.isEmpty(searchFilterObject.numberOfDishes)) {
+      return ErrorResponse(res, { message: 'Bad Request, Invalid Query Params. Please refer documentation.' });
+    }
+    try {
+      const result = await restaurantService.advanceSearch(searchFilterObject);
+      return SuccessResponse(res, result, null, 200);
+    } catch (e) {
+      logger.error('Advance Search dishes', {
         module: modules.restaurants,
         service: 'restaurants',
         data: e.message,
