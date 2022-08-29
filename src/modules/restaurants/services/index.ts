@@ -12,6 +12,11 @@ export class RestaurantService {
   constructor() {
     this.resRepo = new RestaurantRepository();
   }
+  public async getOneByName(name: string): Promise<Restaurants> {
+    const restaurant = await this.resRepo.getOne(name);
+    if (!restaurant) return null;
+    return restaurant;
+  }
   public getRestaurantFilterOptions(data: OpenRestaurantFilterDto): OpenRestaurantFilterDto {
     const filterOptions: OpenRestaurantFilterDto = {
       page: data.page ? Number(data.page) : 1,

@@ -4,6 +4,10 @@ import { PurchaseOrderDto } from './purchaseOrdersDto';
 
 export class UserDto {
   @Expose()
+  @IsNumber()
+  public id?: number;
+
+  @Expose()
   @IsString()
   public name: string;
 

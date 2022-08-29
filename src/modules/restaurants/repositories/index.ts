@@ -7,6 +7,9 @@ import { AdvSearchRestaurantFilterDto } from '../dto/advSearchRestaurantFilterDt
 import { OpenRestaurantFilterDto } from '../dto/openRestaurantFilterDto';
 
 export class RestaurantRepository {
+  async getOne(restaurantName: string): Promise<Restaurants> {
+    return getRepository(Restaurants).findOne({ where: { restaurantName },relations:['menus'] });
+  }
   async getOpenRestaurants(filterOptions: OpenRestaurantFilterDto): Promise<IListResult<Restaurants>> {
     const { page, pageSize, seekTime, seekDate } = filterOptions;
     const formattedDate = new Date(moment(seekDate, 'YYYY/MM/DD').format());

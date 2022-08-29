@@ -1,4 +1,5 @@
 export default {
   health: 'health',
-  restaurants:'restaurants'
+  restaurants: 'restaurants',
+  purchaseOrder: 'purchase-order',
 };
