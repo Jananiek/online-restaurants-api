@@ -1,5 +1,5 @@
 import { IsString, IsNumber } from 'class-validator';
-import { Expose, Type } from 'class-transformer';
+import { Expose, Transform, TransformFnParams, Type } from 'class-transformer';
 import { UserDto } from './userDto';
 import { MenuDto } from '../../restaurants/dto/menuDto';
 
@@ -9,10 +9,12 @@ export class PurchaseOrderDto {
   public id?: number;
 
   @Expose()
+  @Transform(({ value }: TransformFnParams) => value?.trim())
   @IsString()
   public dishName: string;
 
   @Expose()
+  @Transform(({ value }: TransformFnParams) => value?.trim())
   @IsString()
   public restaurantName: string;
 
