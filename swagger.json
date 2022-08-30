@@ -1,8 +1,8 @@
 {
     "openapi": "3.0.2",
     "info": {
-        "title": "Support Forum API",
-        "description": "",
+        "title": "API Documentation for Food Delivery System",
+        "description": "Restaurants food delivery platform that enables customer to search and oder menus from any restaurant. The system  will keep track on user ordering history and cash balances.",
         "version": "1.0",
         "termsOfService": "http://swagger.io/terms/",
         "license": {
@@ -18,13 +18,878 @@
     ],
     "tags": [
         {
-            "name": "product",
-            "description": "Everything about the product",
+            "name": "Restaurants",
+            "description": "Everything about restaurants",
+            "externalDocs": {
+                "description": "Find out more",
+                "url": "http://swagger.io"
+            }
+        },
+        {
+            "name": "Purchase Orders",
+            "description": "Everything about Purchase history",
             "externalDocs": {
                 "description": "Find out more",
                 "url": "http://swagger.io"
             }
         }
     ],
-    "paths": {}
+    "paths": {
+        "/purchase-order/single/{id}": {
+            "get": {
+                "tags": [
+                    "Purchase Orders"
+                ],
+                "description": "Get purchase order by ID",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true,
+                        "description": "Purchase order Id",
+                        "schema": {
+                            "type": "number",
+                            "example": 9341
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Successful Operation",
+                        "content": {
+                            "application/json; charset=utf-8": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "success": {
+                                            "type": "boolean",
+                                            "description": "whether operations was success or not"
+                                        },
+                                        "data": {
+                                            "$ref": "#/components/schemas/PurchaseOrder"
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "400": {
+                        "description": "Bad request.",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                }
+                            }
+                        }
+                    },
+                    "500": {
+                        "description": "Internal server error",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/purchase-order": {
+            "get": {
+                "tags": [
+                    "Purchase Orders"
+                ],
+                "description": "Get multiple purchase orders",
+                "parameters": [
+                    {
+                        "name": "filters",
+                        "in": "query",
+                        "required": false,
+                        "schema": {
+                            "type": "object",
+                            "properties": {
+                                "page": {
+                                    "type": "number",
+                                    "example": 1
+                                },
+                                "pageSize": {
+                                    "type": "number",
+                                    "example": 10
+                                },
+                                "dishName": {
+                                    "type": "string",
+                                    "example": ""
+                                },
+                                "restaurantName": {
+                                    "type": "string",
+                                    "example": "13 Coins"
+                                }
+                            }
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Successful Operation",
+                        "content": {
+                            "application/json; charset=utf-8": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "success": {
+                                            "type": "boolean",
+                                            "description": "whether operations was success or not"
+                                        },
+                                        "data": {
+                                            "type": "object",
+                                            "properties": {
+                                                "items": {
+                                                    "type": "array",
+                                                    "$ref": "#/components/schemas/PurchaseOrder"
+                                                },
+                                                "pagination": {
+                                                    "$ref": "#/components/schemas/Pagination"
+                                                }
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "400": {
+                        "description": "Bad request.",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                }
+                            }
+                        }
+                    },
+                    "500": {
+                        "description": "Internal server error",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+            "put": {
+                "tags": [
+                    "Purchase Orders"
+                ],
+                "description": "Update purchase order",
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/purchaseOrderBody"
+                            },
+                            "examples": {
+                                "0": {
+                                    "value": "{\n  \"dishName\":\"Consomme Dame Blanche\",\n  \"restaurantName\":\"100% de Agave\",\n  \"transactionAmount\":20,\n  \"userId\":1,\n  \"id\":9341\n}"
+                                },
+                                "1": {
+                                    "value": "{\n  \"dishName\":\"Consomme Dame Blanche\",\n  \"restaurantName\":\"100% de Agave\",\n  \"transactionAmount\":20,\n  \"userId\":1,\n  \"id\":9341,\n  \"status\":\"completed\"\n}"
+                                }
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "Successful Operation",
+                        "content": {
+                            "application/json; charset=utf-8": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "success": {
+                                            "type": "boolean",
+                                            "description": "whether operations was success or not"
+                                        },
+                                        "data": {
+                                            "type": "boolean"
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "400": {
+                        "description": "Bad request.",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                }
+                            }
+                        }
+                    },
+                    "500": {
+                        "description": "Internal server error",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+            "post": {
+                "tags": [
+                    "Purchase Orders"
+                ],
+                "description": "Create purchase order",
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/purchaseOrderBody"
+                            },
+                            "examples": {
+                                "0": {
+                                    "value": "{\n  \"dishName\":\"Consomme Dame Blanche\",\n  \"restaurantName\":\"100% de Agave\",\n  \"transactionAmount\":20,\n  \"userId\":1\n}"
+                                },
+                                "1": {
+                                    "value": "{\n  \"dishName\":\"Consomme Dame Blanche\",\n  \"restaurantName\":\"100% de Agave\",\n  \"transactionAmount\":20,\n  \"userId\":1,\n  \"status\":\"pending\"\n}"
+                                }
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "201": {
+                        "description": "Successful Operation",
+                        "content": {
+                            "application/json; charset=utf-8": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "success": {
+                                            "type": "boolean",
+                                            "description": "whether operations was success or not"
+                                        },
+                                        "data": {
+                                            "type": "boolean",
+                                            "$ref": "#/components/schemas/CreatePurchaseOrderResponseBody"
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "400": {
+                        "description": "Bad request.",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                }
+                            }
+                        }
+                    },
+                    "500": {
+                        "description": "Internal server error",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/restaurant": {
+            "get": {
+                "tags": [
+                    "Restaurants"
+                ],
+                "description": "List all restaurants that are open at a certain datetime",
+                "parameters": [
+                    {
+                        "name": "page",
+                        "in": "query",
+                        "required": false,
+                        "schema": {
+                            "type": "number",
+                            "example": "1"
+                        }
+                    },
+                    {
+                        "name": "pageSize",
+                        "in": "query",
+                        "required": false,
+                        "schema": {
+                            "type": "number",
+                            "example": 5
+                        }
+                    },
+                    {
+                        "name": "seekTime",
+                        "in": "query",
+                        "required": true,
+                        "description": "A certain time need to check in 24-hour notation in the form hh:mm",
+                        "schema": {
+                            "type": "string",
+                            "example": "11:00"
+                        }
+                    },
+                    {
+                        "name": "seekDate",
+                        "in": "query",
+                        "required": true,
+                        "description": "A certain date that need to be check on whether the restaurant is open",
+                        "schema": {
+                            "type": "string",
+                            "example": "2022-08-28"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Successful Operation",
+                        "content": {
+                            "application/json; charset=utf-8": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "success": {
+                                            "type": "boolean",
+                                            "description": "whether operations was success or not"
+                                        },
+                                        "data": {
+                                            "$ref": "#/components/schemas/OpenRestaurantResponseBody"
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "400": {
+                        "description": "Bad request.",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                }
+                            }
+                        }
+                    },
+                    "500": {
+                        "description": "Internal server error",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                }
+                            }
+                        }
+                    }
+                },
+                "servers": [
+                    {
+                        "url": "http://localhost:8000/v1/api",
+                        "description": "Development server"
+                    }
+                ]
+            }
+        },
+        "/restaurant/search": {
+            "get": {
+                "tags": [
+                    "Restaurants"
+                ],
+                "description": "Search for restaurants or dishes by name, ranked by relevance to search term",
+                "parameters": [
+                    {
+                        "name": "page",
+                        "in": "query",
+                        "required": false,
+                        "schema": {
+                            "type": "number",
+                            "example": 1
+                        }
+                    },
+                    {
+                        "name": "pageSize",
+                        "in": "query",
+                        "required": false,
+                        "schema": {
+                            "type": "number",
+                            "example": 5
+                        }
+                    },
+                    {
+                        "name": "searchTerm",
+                        "in": "query",
+                        "required": false,
+                        "description": "Search term can be either related to restaurant name or dish name",
+                        "schema": {
+                            "type": "string",
+                            "example": "Cazanove"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Successful Operation",
+                        "content": {
+                            "application/json; charset=utf-8": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "success": {
+                                            "type": "boolean",
+                                            "description": "whether operations was success or not"
+                                        },
+                                        "data": {
+                                            "$ref": "#/components/schemas/RestaurantSearchResponseBody"
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "400": {
+                        "description": "Bad request.",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                }
+                            }
+                        }
+                    },
+                    "500": {
+                        "description": "Internal server error",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/restaurant/advance-search": {
+            "get": {
+                "tags": [
+                    "Restaurants"
+                ],
+                "description": "List top y restaurants that have more or less than x number of dishes within a price range",
+                "parameters": [
+                    {
+                        "name": "page",
+                        "in": "query",
+                        "required": false,
+                        "schema": {
+                            "type": "number",
+                            "example": 1
+                        }
+                    },
+                    {
+                        "name": "pageSize",
+                        "in": "query",
+                        "required": false,
+                        "schema": {
+                            "type": "number",
+                            "example": 5
+                        }
+                    },
+                    {
+                        "name": "minPrice",
+                        "in": "query",
+                        "required": false,
+                        "description": "Min value of price range to check",
+                        "schema": {
+                            "type": "number",
+                            "example": 10
+                        }
+                    },
+                    {
+                        "name": "maxPrice",
+                        "in": "query",
+                        "required": false,
+                        "description": "Max value of price range to check",
+                        "schema": {
+                            "type": "number",
+                            "example": 10.40
+                        }
+                    },
+                    {
+                        "name": "numberOfDishes",
+                        "in": "query",
+                        "required": true,
+                        "description": " x number of dishes",
+                        "schema": {
+                            "type": "number",
+                            "example": 3
+                        }
+                    },
+                    {
+                        "name": "isMoreThan",
+                        "in": "query",
+                        "required": true,
+                        "description": "To get result more or less than x number of dishes user has input. EX: If false and x=3, result will show list of restaurants those have less than three menus ",
+                        "schema": {
+                            "type": "boolean",
+                            "example": "false"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Successful Operation",
+                        "content": {
+                            "application/json; charset=utf-8": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "success": {
+                                            "type": "boolean",
+                                            "description": "whether operations was success or not"
+                                        },
+                                        "data": {
+                                            "$ref": "#/components/schemas/RestaurantSearchResponseBody"
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "400": {
+                        "description": "Bad request.",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                }
+                            }
+                        }
+                    },
+                    "500": {
+                        "description": "Internal server error",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    },
+    "components": {
+        "schemas": {
+            "Pagination": {
+                "type": "object",
+                "properties": {
+                    "pages": {
+                        "type": "number"
+                    },
+                    "pageSize": {
+                        "type": "number"
+                    },
+                    "items": {
+                        "type": "number"
+                    },
+                    "currentPage": {
+                        "type": "number"
+                    }
+                }
+            },
+            "Error": {
+                "type": "object",
+                "properties": {
+                    "success": {
+                        "type": "boolean"
+                    },
+                    "data": {
+                        "type": "object",
+                        "properties": {
+                            "errorMessage": {
+                                "type": "string"
+                            }
+                        }
+                    },
+                    "error": {
+                        "type": "object",
+                        "properties": {
+                            "message": {
+                                "type": "string"
+                            }
+                        }
+                    }
+                }
+            },
+            "PurchaseOrder": {
+                "type": "object",
+                "properties": {
+                    "id": {
+                        "type": "string",
+                        "example": 1329
+                    },
+                    "dishName": {
+                        "type": "string",
+                        "example": "DRY LIGHT IMPORTED WINE"
+                    },
+                    "restaurantName": {
+                        "type": "string",
+                        "example": "'Ulu Ocean Grill and Sushi Lounge"
+                    },
+                    "transactionAmount": {
+                        "type": "number",
+                        "example": 13.5
+                    },
+                    "transactionDate": {
+                        "type": "string",
+                        "example": "2019-04-07T06:17:00.000Z"
+                    },
+                    "status": {
+                        "type": "string",
+                        "example": "pending"
+                    },
+                    "createdAt": {
+                        "type": "string",
+                        "example": "2022-08-29T20:21:57.174Z"
+                    },
+                    "updatedAt": {
+                        "type": "string",
+                        "example": "2022-08-29T20:21:57.174Z"
+                    },
+                    "user": {
+                        "$ref": "#/components/schemas/User"
+                    }
+                }
+            },
+            "CreatePurchaseOrderResponseBody": {
+                "type": "object",
+                "properties": {
+                    "id": {
+                        "type": "string",
+                        "example": 1329
+                    },
+                    "dishName": {
+                        "type": "string",
+                        "example": "DRY LIGHT IMPORTED WINE"
+                    },
+                    "restaurantName": {
+                        "type": "string",
+                        "example": "'Ulu Ocean Grill and Sushi Lounge"
+                    },
+                    "transactionAmount": {
+                        "type": "number",
+                        "example": 13.5
+                    },
+                    "transactionDate": {
+                        "type": "string",
+                        "example": "2019-04-07T06:17:00.000Z"
+                    },
+                    "status": {
+                        "type": "string",
+                        "example": "pending"
+                    },
+                    "createdAt": {
+                        "type": "string",
+                        "example": "2022-08-29T20:21:57.174Z"
+                    },
+                    "updatedAt": {
+                        "type": "string",
+                        "example": "2022-08-29T20:21:57.174Z"
+                    },
+                    "menu": {
+                        "$ref": "#/components/schemas/Menu"
+                    },
+                    "user": {
+                        "$ref": "#/components/schemas/User"
+                    }
+                }
+            },
+            "purchaseOrderBody": {
+                "type": "object",
+                "properties": {
+                    "restaurantName": {
+                        "type": "string"
+                    },
+                    "transactionAmount": {
+                        "type": "integer"
+                    },
+                    "dishName": {
+                        "type": "string"
+                    },
+                    "userId": {
+                        "type": "integer"
+                    },
+                    "status": {
+                        "type": "string"
+                    }
+                }
+            },
+            "OpenRestaurantResponseBody": {
+                "type": "object",
+                "properties": {
+                    "id": {
+                        "type": "string",
+                        "example": 1329
+                    },
+                    "cashBalance": {
+                        "type": "number",
+                        "example": 1921.52
+                    },
+                    "restaurantName": {
+                        "type": "string",
+                        "example": "'Ulu Ocean Grill and Sushi Lounge"
+                    },
+                    "openPeriods": {
+                        "type": "array",
+                        "items": {
+                            "$ref": "#components/schemas/OpenPeriod"
+                        }
+                    },
+                    "createdAt": {
+                        "type": "string",
+                        "example": "2022-08-29T20:21:57.174Z"
+                    },
+                    "updatedAt": {
+                        "type": "string",
+                        "example": "2022-08-29T20:21:57.174Z"
+                    }
+                }
+            },
+            "RestaurantSearchResponseBody": {
+                "type": "object",
+                "properties": {
+                    "id": {
+                        "type": "string",
+                        "example": 1329
+                    },
+                    "restaurantName": {
+                        "type": "string",
+                        "example": "'Ulu Ocean Grill and Sushi Lounge"
+                    },
+                    "cashBalance": {
+                        "type": "number",
+                        "example": 1921.52
+                    },
+                    "menus": {
+                        "type": "array",
+                        "items": {
+                            "$ref": "#components/schemas/Menu"
+                        }
+                    },
+                    "createdAt": {
+                        "type": "string",
+                        "example": "2022-08-29T20:21:57.174Z"
+                    },
+                    "updatedAt": {
+                        "type": "string",
+                        "example": "2022-08-29T20:21:57.174Z"
+                    }
+                }
+            },
+            "OpenPeriod": {
+                "type": "object",
+                "properties": {
+                    "id": {
+                        "type": "number",
+                        "example": 14806
+                    },
+                    "dayOfTheWeek": {
+                        "type": "number",
+                        "example": 6
+                    },
+                    "openTime": {
+                        "type": "string",
+                        "example": "13:00:00"
+                    },
+                    "closeTime": {
+                        "type": "string",
+                        "example": "19:15:00"
+                    },
+                    "validFrom": {
+                        "type": "string",
+                        "example": "2022-08-29T17:51:57.819Z"
+                    },
+                    "validThru": {
+                        "type": "string",
+                        "example": "null"
+                    },
+                    "createdAt": {
+                        "type": "string",
+                        "example": "2022-08-29T20:21:57.174Z"
+                    },
+                    "updatedAt": {
+                        "type": "string",
+                        "example": "2022-08-29T20:21:57.174Z"
+                    }
+                }
+            },
+            "User": {
+                "type": "object",
+                "properties": {
+                    "id": {
+                        "type": "number",
+                        "example": 151
+                    },
+                    "name": {
+                        "type": "string",
+                        "example": "Tomas Brown"
+                    },
+                    "cashBalance": {
+                        "type": "number",
+                        "example": 947.42
+                    },
+                    "createdAt": {
+                        "type": "string",
+                        "example": "2022-08-29T20:21:57.174Z"
+                    },
+                    "updatedAt": {
+                        "type": "string",
+                        "example": "2022-08-29T20:21:57.174Z"
+                    }
+                }
+            },
+            "Menu": {
+                "type": "object",
+                "properties": {
+                    "id": {
+                        "type": "number",
+                        "example": 97
+                    },
+                    "dishName": {
+                        "type": "string",
+                        "example": "Saute"
+                    },
+                    "price": {
+                        "type": "number",
+                        "example": 10.25
+                    },
+                    "createdAt": {
+                        "type": "string",
+                        "example": "2022-08-29T20:21:57.174Z"
+                    },
+                    "updatedAt": {
+                        "type": "string",
+                        "example": "2022-08-29T20:21:57.174Z"
+                    }
+                }
+            }
+        }
+    }
 }

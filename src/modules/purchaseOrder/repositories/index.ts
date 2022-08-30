@@ -35,10 +35,10 @@ export class PurchaseOrderRepository {
     return orderRepository.save(purchaseOrder);
   }
 
-  async updateOrder(purchase: PurchaseOrderDto, quantity: number): Promise<UpdateResult> {
+  async updateOrder(purchase: PurchaseOrderDto, quantity: number): Promise<boolean> {
     const { id, restaurantName, user } = purchase;
     return await getManager().transaction(async (transactionalEntityManager: EntityManager) => {
-      const updateResult = await transactionalEntityManager
+      const { affected } = await transactionalEntityManager
         .createQueryBuilder()
         .update(PurchaseOrders)
         .set(purchase)
@@ -47,7 +47,7 @@ export class PurchaseOrderRepository {
       //Quantity will be considered from restaurant side
       await transactionalEntityManager.decrement(Users, { id: user.id }, 'cashBalance', quantity);
       await transactionalEntityManager.increment(Restaurants, { restaurantName }, 'cashBalance', quantity);
-      return updateResult;
+      return affected && affected > 0;
     });
   }
 }

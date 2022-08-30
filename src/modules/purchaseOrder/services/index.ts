@@ -80,7 +80,7 @@ export class PurchaseOrderService {
     return await this.purchaseRepo.createOrder(purchase);
   }
 
-  public async updatePurchaseOrder(inputPurchase: PurchaseOrderDto): Promise<any> {
+  public async updatePurchaseOrder(inputPurchase: PurchaseOrderDto): Promise<boolean> {
     //Quantity will be considered from restaurant side
     let quantity = 0;
     const existingOrder = await this.purchaseRepo.getOne(inputPurchase.id);
@@ -88,7 +88,7 @@ export class PurchaseOrderService {
       throw new CustomError('Order does not exists');
     }
     if (existingOrder.status !== PurchaseOrderStatus.PENDING) {
-      throw new CustomError('Can not update. Purchase order has to be pending status');
+      throw new CustomError('Can not update. Purchase order has to be in pending status');
     }
     const currentStatus = inputPurchase.status ? inputPurchase.status : existingOrder.status;
     const purchase: PurchaseOrderDto = {
