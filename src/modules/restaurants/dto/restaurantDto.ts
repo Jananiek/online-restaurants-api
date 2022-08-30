@@ -1,10 +1,12 @@
-import { IsNumber, IsString } from 'class-validator';
-import { Expose, Type } from 'class-transformer';
+import { IsNotEmpty, IsNumber, IsString } from 'class-validator';
+import { Expose, Transform, TransformFnParams, Type } from 'class-transformer';
 import { MenuDto } from './menuDto';
 import { OpeningPeriodDto } from './openPeriodDto';
 
 export class RestaurantDto {
   @Expose()
+  @IsNotEmpty()
+  @Transform(({ value }: TransformFnParams) => value?.trim())
   @IsString()
   public restaurantName: string;
 

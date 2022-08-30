@@ -1,5 +1,5 @@
-import { IsString, IsNumber } from 'class-validator';
-import { Expose, Type } from 'class-transformer';
+import { IsString, IsNumber, IsNotEmpty } from 'class-validator';
+import { Expose, Transform, TransformFnParams, Type } from 'class-transformer';
 import { PurchaseOrderDto } from './purchaseOrdersDto';
 
 export class UserDto {
@@ -8,6 +8,8 @@ export class UserDto {
   public id?: number;
 
   @Expose()
+  @IsNotEmpty()
+  @Transform(({ value }: TransformFnParams) => value?.trim())
   @IsString()
   public name: string;
 
