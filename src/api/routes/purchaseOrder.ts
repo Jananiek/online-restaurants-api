@@ -53,8 +53,11 @@ export default (app: Router): void => {
       return ErrorResponseHandler(res, { message: e.message, name: e.name });
     }
   });
-  route.get('/:id', async (req: Request, res: Response) => {
+  route.get('single/:id', async (req: Request, res: Response) => {
     const id = req.params.id ? Number(req.params.id) : undefined;
+    if (validator.isEmpty(id)) {
+      return ErrorResponse(res, { message: 'Missing Purchase Order ID' });
+    }
     try {
       const result = await purchaseOrderService.getOne(id);
       return SuccessResponse(res, result, null, 200);

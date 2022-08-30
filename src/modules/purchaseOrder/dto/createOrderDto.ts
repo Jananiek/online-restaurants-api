@@ -16,11 +16,6 @@ export class CreateOrderDto {
   public transactionAmount: number;
 
   @Expose()
-  @IsEnum(PurchaseOrderStatus)
-  @IsString()
-  public status: PurchaseOrderStatus;
-
-  @Expose()
   @IsNumber()
   public userId: number;
 }
