@@ -52,7 +52,7 @@ It uses nodemon for livereloading :peace-fingers:
 - run `yarn schema:sync` to create & sync all tables in database
 - after syncing run `yarn migration:run` to seed data
 
-````
+
 
 **Example error**
 
